@@ -1,0 +1,26 @@
+{
+  "name": "csi-kogoji-starter",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "typecheck": "tsc --noEmit",
+    "test:workflow": "node --test tests/mission-workflow.test.mjs"
+  },
+  "dependencies": {
+    "next": "^15.0.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "@supabase/supabase-js": "^2.110.5",
+    "zod": "^3.0.0",
+    "@supabase/ssr": "^0.12.2"
+  },
+  "devDependencies": {
+    "typescript": "^5.0.0",
+    "@types/react": "^19.0.0",
+    "@types/node": "^22.0.0",
+    "@types/react-dom": "^19.0.0"
+  }
+}
