@@ -7,7 +7,8 @@
     "build": "next build",
     "start": "next start",
     "typecheck": "tsc --noEmit",
-    "test:workflow": "node --test tests/mission-workflow.test.mjs"
+    "test:workflow": "node --test tests/mission-workflow.test.mjs",
+    "test": "node --test tests/*.test.mjs"
   },
   "dependencies": {
     "next": "^15.0.0",
