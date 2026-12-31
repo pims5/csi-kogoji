@@ -102,11 +102,19 @@ begin
     raise exception 'Verification failed: RLS is not enabled on storage.objects';
   end if;
 
-  if has_table_privilege('anon', 'storage.objects', 'SELECT')
-     or has_table_privilege('anon', 'storage.objects', 'INSERT')
-     or has_table_privilege('anon', 'storage.objects', 'UPDATE')
-     or has_table_privilege('anon', 'storage.objects', 'DELETE') then
-    raise exception 'Verification failed: anon still has a direct privilege on storage.objects';
+  -- Inspect direct ACL entries only. has_table_privilege() is unsuitable
+  -- in this administrative session because postgres is a member of anon.
+  if exists (
+    select 1
+    from pg_class c
+    join pg_namespace n on n.oid = c.relnamespace
+    cross join lateral aclexplode(coalesce(c.relacl, acldefault('r', c.relowner))) acl
+    join pg_roles grantee on grantee.oid = acl.grantee
+    where n.nspname = 'storage'
+      and c.relname = 'objects'
+      and grantee.rolname = 'anon'
+  ) then
+    raise exception 'Verification failed: anon still has a direct ACL entry on storage.objects';
   end if;
 end
 $verify$;
