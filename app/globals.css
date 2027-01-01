@@ -514,3 +514,36 @@ h1 em{font-style:normal;color:var(--kogoji-primary-light)}
   color:var(--kogoji-primary);
   background:rgba(255,121,0,.09)
 }
+
+
+/* KƆGƆJI — one-click universe portal */
+.portal-section{margin:0 0 42px;padding:25px;border:1px solid rgba(255,121,0,.2);border-radius:var(--kogoji-radius-lg);background:linear-gradient(135deg,rgba(255,121,0,.055),rgba(255,255,255,.012) 48%,rgba(0,0,0,.1))}
+.portal-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:18px;margin-bottom:19px}
+.portal-heading .dashboard-kicker{margin-bottom:8px}
+.portal-heading h2{margin:0;font:650 clamp(23px,3vw,31px) Manrope,Arial,sans-serif;letter-spacing:-.045em}
+.portal-heading>span{color:var(--kogoji-primary);font-size:8px;letter-spacing:.14em}
+.portal-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:11px}
+.portal-card{min-height:205px;display:flex;flex-direction:column;padding:18px;border:1px solid rgba(255,255,255,.11);border-radius:15px;background:#101010;transition:transform .22s ease,border-color .22s ease,background .22s ease}
+.portal-card:hover{transform:translateY(-3px);border-color:rgba(255,121,0,.62);background:#17120e}
+.portal-card:focus-visible{outline:2px solid var(--kogoji-primary);outline-offset:4px}
+.portal-featured{border-color:rgba(255,121,0,.48);background:linear-gradient(145deg,rgba(255,121,0,.13),#111 68%)}
+.portal-card-top{display:flex;align-items:center;justify-content:space-between;color:#999;font-size:8px;letter-spacing:.12em}
+.portal-symbol{color:var(--kogoji-primary);font-size:19px}
+.portal-card h3{margin:28px 0 8px;font-size:16px;letter-spacing:-.035em}
+.portal-card p{margin:0;color:#a5a5a5;font-size:10px;line-height:1.7}
+.portal-action{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:auto;padding-top:19px;color:var(--kogoji-primary);font-size:9px;font-weight:700}
+.portal-action b{font-size:14px}
+.dashboard-brand>span{color:var(--kogoji-primary)}
+.dashboard-brand i{background:var(--kogoji-gold)}
+.dashboard-brand small{color:var(--kogoji-white)}
+@media(max-width:1050px){.portal-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){
+ .portal-section{padding:15px;margin-bottom:30px;border-radius:17px}
+ .portal-heading{align-items:flex-start;flex-direction:column;gap:7px}
+ .portal-grid{grid-template-columns:1fr;gap:9px}
+ .portal-card{min-height:155px;padding:16px}
+ .portal-card h3{margin-top:18px;font-size:15px}
+ .portal-card p{max-width:390px}
+ .portal-action{padding-top:13px}
+}
+@media(prefers-reduced-motion:reduce){.portal-card{transition:none}}
