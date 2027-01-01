@@ -31,7 +31,7 @@ const copy = {
     origin: "Départ", destination: "Arrivée", stages: "ÉTAPES", verification: "VÉRIFICATION",
     verified: "Vérifié", unverified: "Non vérifié", disputed: "Contesté", expired: "Expiré",
     status: "STATUT", source: "SOURCE & FIABILITÉ",
-    sourceHint: "Les coordonnées, distances, délais et points de contrôle ne sont pas inventés. Ils devront être rattachés à une source officielle ou à une preuve vérifiable.",
+    sourceHint: "Les coordonnées, distances, délais et points de contrôle ne sont pas inventés. Ils devront être rattachés à une source officielle ou à une preuve vérifiable.",\n    eventsTitle: "Journal de parcours", eventsEmpty: "Aucun événement enregistré.", evidence: "Preuve jointe", noEvidence: "Preuve non renseignée",
     noAccess: "Aucun espace de travail autorisé", noAccessHint: "Connectez-vous avec un compte membre d'un espace KƆGƆJI pour consulter son réseau.",
     login: "Retour à l'accueil", loadError: "Les données du réseau ne sont pas accessibles actuellement.",
     footer: "PREUVE D'ABORD", created: "Produit de CSI | CƆUSƆUM INC",
@@ -49,7 +49,7 @@ const copy = {
     origin: "Origin", destination: "Destination", stages: "STAGES", verification: "VERIFICATION",
     verified: "Verified", unverified: "Unverified", disputed: "Disputed", expired: "Expired",
     status: "STATUS", source: "SOURCE & RELIABILITY",
-    sourceHint: "Coordinates, distances, travel times and checkpoints are never fabricated. They must be linked to an official source or verifiable evidence.",
+    sourceHint: "Coordinates, distances, travel times and checkpoints are never fabricated. They must be linked to an official source or verifiable evidence.",\n    eventsTitle: "Route activity log", eventsEmpty: "No events recorded.", evidence: "Evidence attached", noEvidence: "No evidence reference",
     noAccess: "No authorized workspace", noAccessHint: "Sign in with an account that belongs to a KƆGƆJI workspace to view its network.",
     login: "Back to home", loadError: "Network data is currently unavailable.",
     footer: "EVIDENCE FIRST", created: "A CSI | CƆUSƆUM INC product",
@@ -67,7 +67,7 @@ const copy = {
     origin: "Fu mu tàmbalee", destination: "Fu mu yem", stages: "ÉTAPE YI", verification: "SEETLU",
     verified: "Seetlu nañu ko", unverified: "Seetluwul", disputed: "Am na werante", expired: "Jeex na",
     status: "TAXAWAAY", source: "SOURCE AK WÓOR",
-    sourceHint: "Dëkk, distance, waxtu ak barab yuñ seet duñu leen sos. War nañu jóge ci source bu wóor walla seede buñ man a seet.",
+    sourceHint: "Dëkk, distance, waxtu ak barab yuñ seet duñu leen sos. War nañu jóge ci source bu wóor walla seede buñ man a seet.",\n    eventsTitle: "Jëf yi ci yoon wi", eventsEmpty: "Amul jëf yuñ bind.", evidence: "Seede am na", noEvidence: "Seede bindagul",
     noAccess: "Amul espace buñ la may", noAccessHint: "Duggal ci compte bu bokk ci espace KƆGƆJI ngir gis réseau bi.",
     login: "Dellusi ci dal", loadError: "Mënunu gis xibaaru réseau bi léegi.",
     footer: "SEEDE JËKK", created: "Produit bu CSI | CƆUSƆUM INC",
@@ -83,7 +83,7 @@ function verificationLabel(status: string, t: (typeof copy)[Locale]) {
   return t.unverified;
 }
 
-function portTypeLabel(type: string) {
+function eventLabel(type: string, locale: Locale) {\n  const labels: Record<string, Record<Locale, string>> = {\n    DEPARTED: { fr: "Départ", en: "Departed", wo: "Tàmbali" }, ARRIVED: { fr: "Arrivée", en: "Arrived", wo: "Aggsi" },\n    CONTROL_STARTED: { fr: "Contrôle commencé", en: "Control started", wo: "Seetlu tàmbali" }, CONTROL_CLEARED: { fr: "Contrôle terminé", en: "Control cleared", wo: "Seetlu jeex" },\n    INCIDENT_REPORTED: { fr: "Incident signalé", en: "Incident reported", wo: "Jafe-jafe buñ yégle" }, DOCUMENT_CHECKED: { fr: "Document contrôlé", en: "Document checked", wo: "Dokimaa seetlu" },\n    DELIVERED: { fr: "Livraison", en: "Delivered", wo: "Jox nañu ko" }, NOTE: { fr: "Note", en: "Note", wo: "Bind" },\n  };\n  return labels[type]?.[locale] ?? type.replaceAll("_", " ");\n}\n\nfunction portTypeLabel(type: string) {
   const labels: Record<string, string> = {
     SEAPORT: "Port maritime", DRY_PORT: "Port sec", BORDER_POST: "Poste frontalier",
     LOGISTICS_PLATFORM: "Plateforme logistique", MULTIMODAL_TERMINAL: "Terminal multimodal",
@@ -132,21 +132,21 @@ export default async function NetworkPage({
     );
   }
 
-  const [workspacesResult, portsResult, citiesResult, routesResult, portCount, cityCount, routeCount, stopCount] = await Promise.all([
+  const [workspacesResult, portsResult, citiesResult, routesResult, eventsResult, portCount, cityCount, routeCount, stopCount] = await Promise.all([
     supabase.from("port_workspaces").select("id, name, slug").in("id", workspaceIds).order("name"),
     supabase.from("ports").select("id, workspace_id, name, code, port_type, country_code, city_id, status").in("workspace_id", workspaceIds).order("name").limit(100),
     supabase.from("cities").select("id, workspace_id, name, country_code, admin_area_1, verification_status").in("workspace_id", workspaceIds).order("name").limit(100),
-    supabase.from("land_routes").select("id, workspace_id, name, code, status, verification_status, origin_port_id, destination_port_id").in("workspace_id", workspaceIds).order("name").limit(100),
+    supabase.from("land_routes").select("id, workspace_id, name, code, status, verification_status, origin_port_id, destination_port_id").in("workspace_id", workspaceIds).order("name").limit(100),\n    supabase.from("land_route_events").select("id, route_id, stop_id, event_type, occurred_at, verification_status, evidence_reference").in("workspace_id", workspaceIds).order("occurred_at", { ascending: false }).limit(12),
     supabase.from("ports").select("id", { count: "exact", head: true }).in("workspace_id", workspaceIds),
     supabase.from("cities").select("id", { count: "exact", head: true }).in("workspace_id", workspaceIds),
     supabase.from("land_routes").select("id", { count: "exact", head: true }).in("workspace_id", workspaceIds),
     supabase.from("land_route_stops").select("id", { count: "exact", head: true }).in("workspace_id", workspaceIds),
   ]);
 
-  const hasReadError = [workspacesResult, portsResult, citiesResult, routesResult, portCount, cityCount, routeCount, stopCount].some((result) => result.error);
+  const hasReadError = [workspacesResult, portsResult, citiesResult, routesResult, eventsResult, portCount, cityCount, routeCount, stopCount].some((result) => result.error);
   const ports = (portsResult.data ?? []) as PortRow[];
   const cities = (citiesResult.data ?? []) as CityRow[];
-  const routes = (routesResult.data ?? []) as RouteRow[];
+  const routes = (routesResult.data ?? []) as RouteRow[];\n  const events = (eventsResult.data ?? []) as RouteEventRow[];
   const workspaces = workspacesResult.data ?? [];
   const portById = new Map(ports.map((port) => [port.id, port]));
   const cityById = new Map(cities.map((city) => [city.id, city]));
@@ -228,7 +228,7 @@ export default async function NetworkPage({
           })}</div> : <div className="network-empty-inline"><strong>{t.noData}</strong><p>{t.noDataHint}</p></div>}
         </section>
 
-        <section className="network-source-note"><div><p className="dashboard-kicker">05 / {t.source}</p><h2>PREUVE D’ABORD</h2></div><p>{t.sourceHint}</p></section>
+        <section className="network-panel">\n          <div className="network-panel-heading"><div><p className="dashboard-kicker">05 / ROUTE EVENTS</p><h2>{t.eventsTitle}</h2></div><span>{events.length} · 12</span></div>\n          {events.length ? <div className="network-event-list">{events.map((event) => {\n            const route = routes.find((item) => item.id === event.route_id);\n            const stop = stops.find((item) => item.id === event.stop_id);\n            return <article className="network-event" key={event.id}><i /><div><strong>{eventLabel(event.event_type, locale)}</strong><small>{route?.name ?? event.route_id.slice(0, 8)}{stop ? ` · ${stop.label}` : ""}</small></div><time dateTime={event.occurred_at}>{new Date(event.occurred_at).toLocaleString(locale, { timeZone: "Africa/Dakar", dateStyle: "medium", timeStyle: "short" })}</time><span className="network-event-proof">{event.evidence_reference ? t.evidence : t.noEvidence}</span></article>;\n          })}</div> : <div className="network-empty-inline"><strong>{t.eventsEmpty}</strong><p>{t.noDataHint}</p></div>}\n        </section>\n\n        <section className="network-source-note"><div><p className="dashboard-kicker">06 / {t.source}</p><h2>PREUVE D’ABORD</h2></div><p>{t.sourceHint}</p></section>
         <footer className="dashboard-footer"><span>{t.footer}</span><span>{t.created} · Since 31 août 2022</span><Link href="/">{t.home} ↗</Link></footer>
       </div>
     </main>
