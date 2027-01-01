@@ -625,3 +625,38 @@ h1 em{font-style:normal;color:var(--kogoji-primary-light)}
  .portal-section{padding:15px}
  .portal-card{min-height:185px}
 }
+
+
+/* KƆGƆJI V1.6 — secure access and operational module map */
+.auth-shell,.modules-shell{min-height:100svh;background:#080808;color:#fff;padding:0 clamp(18px,5vw,76px);display:flex;flex-direction:column}
+.auth-topbar,.modules-topbar{min-height:76px;display:flex;align-items:center;justify-content:space-between;gap:20px;border-bottom:1px solid rgba(255,121,0,.2)}
+.auth-brand{display:flex;align-items:center;gap:15px}.auth-brand strong{font:800 17px Manrope,Arial,sans-serif;letter-spacing:.16em;color:#ff7900}.auth-brand span,.auth-scope{font-size:9px;letter-spacing:.14em;color:#aaa}
+.auth-card{width:min(100%,520px);margin:auto;padding:clamp(25px,5vw,54px);border:1px solid rgba(255,121,0,.3);background:linear-gradient(145deg,rgba(255,121,0,.08),#111 55%);box-shadow:0 30px 100px rgba(0,0,0,.35)}
+.auth-kicker,.modules-kicker{font-size:9px;letter-spacing:.2em;color:#ffb52e;font-weight:700}
+.auth-card h1{font-size:clamp(38px,6vw,62px);line-height:1.03;margin:24px 0 17px;letter-spacing:-.06em}
+.auth-card h1 em{font-style:normal;color:#ff7900}
+.auth-intro{font-size:13px;line-height:1.8;color:#aaa}
+.auth-form{display:grid;gap:12px;margin:30px 0}
+.auth-form label{font-size:10px;color:#ddd}
+.auth-form input{min-height:52px;padding:0 15px;background:#080808;color:#fff;border:1px solid rgba(255,255,255,.2);font:inherit;font-size:13px}
+.auth-form button{min-height:52px;padding:0 17px;border:0;background:#ff7900;color:#090909;font-weight:800;text-align:left;display:flex;justify-content:space-between;align-items:center;cursor:pointer}
+.auth-message{padding:13px 15px;border-left:3px solid #ff7900;background:rgba(255,121,0,.1);font-size:12px;line-height:1.7;color:#ffe1c5}
+.auth-message.success{border-color:#39c77a;color:#c8f3dc;background:rgba(57,199,122,.08)}
+.auth-security{display:flex;gap:12px;align-items:center;padding:14px 0;border-top:1px solid rgba(255,255,255,.1);color:#999;font-size:10px;line-height:1.7}
+.auth-security span{color:#ffb52e;font-size:20px}.auth-back{display:inline-block;margin-top:20px;color:#ffb52e;font-size:10px}
+.auth-footer{display:flex;justify-content:space-between;padding:22px 0;color:#888;font-size:9px;letter-spacing:.15em}
+.modules-content{width:min(100%,1320px);margin:0 auto;padding:clamp(44px,7vw,88px) 0}
+.modules-content h1{font-size:clamp(42px,7vw,76px);margin:15px 0;letter-spacing:-.07em}
+.modules-lead{max-width:720px;color:#aaa;font-size:14px;line-height:1.9}
+.modules-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:42px}
+.module-card{min-height:220px;padding:23px;border:1px solid rgba(255,255,255,.13);background:#111;display:flex;flex-direction:column}
+.module-card.active{border-color:rgba(255,121,0,.5);background:linear-gradient(145deg,rgba(255,121,0,.1),#111 70%)}
+.module-card small{font-size:8px;letter-spacing:.16em;color:#ffb52e}
+.module-card h2{font-size:22px;letter-spacing:-.04em;margin:35px 0 10px}
+.module-card p{color:#aaa;font-size:11px;line-height:1.8;margin:0}
+.module-status{margin-top:auto;padding-top:20px;font-size:9px;letter-spacing:.12em;color:#ffb52e}
+.modules-note{margin-top:28px;padding:20px;border-left:3px solid #ff7900;background:#111;color:#aaa;font-size:11px;line-height:1.8}
+.modules-footer{display:flex;justify-content:space-between;gap:18px;padding:25px 0;border-top:1px solid rgba(255,255,255,.1);color:#999;font-size:9px}
+.modules-footer a{color:#ffb52e}
+@media(max-width:850px){.modules-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.auth-topbar,.modules-topbar{min-height:64px}.auth-scope{font-size:7px}.auth-card{margin:40px auto;padding:23px}.modules-grid{grid-template-columns:1fr}.module-card{min-height:185px}.module-card h2{margin-top:23px}.modules-footer{flex-direction:column}}
