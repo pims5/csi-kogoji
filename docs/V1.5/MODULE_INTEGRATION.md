@@ -14,7 +14,8 @@ Every module uses the same authenticated Supabase session and organisation conte
 | Missions | missions, mission_assignments, mission_resource_assignments, mission_status_events | Identity, RBAC, Transport |
 | Tracking | mission_tracking_consents, mission_tracking_events, mission_incidents, mission_incident_events | Missions |
 | Evidence | mission_evidence, documents, data_sources | Missions, Identity |
-| Port Intelligence | port_workspaces, port_workspace_memberships, ports, port_zones, infrastructure_assets, port_projects, asset_source_links, asset_reviews, layer_catalog | Identity, RBAC, Evidence |
+| Port Intelligence | port_workspaces, port_workspace_memberships, cities, ports, port_zones, infrastructure_assets, port_projects, asset_source_links, asset_reviews, layer_catalog | Identity, RBAC, Evidence |
+| Route Network | land_routes, land_route_stops, land_route_events | Port Intelligence, Missions, Tracking, Evidence |
 | Regulatory | legal_sources, regulatory_articles, regulatory_obligations, customs_regimes, tax_categories, port_tariffs, exemptions, regulatory_updates, compliance_checks | Port Intelligence, Evidence |
 | Audit | audit_events | Identity, RBAC, Missions, Port Intelligence, Regulatory |
 
@@ -31,7 +32,7 @@ Every module uses the same authenticated Supabase session and organisation conte
 
 ## Verified foundation snapshot
 
-At the 2027-01-01 integration review, Supabase exposed the expected public domain tables and RLS was enabled on the listed tables. The project already contains 26 permission codes and five legacy role codes. The V1.5 port/regulatory foundation exists alongside the legacy terrestrial mission workflow; these are related domains, not yet a single end-to-end product flow.
+At the 2027-01-01 integration review, Supabase exposed the expected public domain tables and RLS was enabled on the listed tables. The project already contains 26 permission codes and five legacy role codes. The V1.5 port/regulatory foundation exists alongside the terrestrial mission workflow. The city registry and terrestrial route network now provide workspace-scoped city-to-port links, route endpoints, ordered stops and append-only route events. A complete mission execution UI and live tracking integration remain separate work.
 
 ## Known blockers and boundaries
 
@@ -45,8 +46,24 @@ At the 2027-01-01 integration review, Supabase exposed the expected public domai
 1. Add a server-only Supabase client/session boundary and typed repository adapters.
 2. Add workspace/organisation context resolver with RLS-backed authorization tests.
 3. Connect the mission/evidence and port/regulatory read workflows using verified foreign keys only.
-4. Implement audit events and tracking consent checks in server actions.
-5. Add FR/EN/WO navigation and empty/error/loading states.
-6. Run build, typecheck, unit tests, RLS/advisor review and end-to-end tests before deployment.
+4. Populate city and port records only from verified official sources; keep all unverified entries visibly marked.
+5. Add route planning and route-event workflows with sequence validation, evidence references and workspace-scoped authorization.
+6. Implement audit events and tracking consent checks in server actions.
+7. Add FR/EN/WO navigation and empty/error/loading states.
+8. Run build, typecheck, unit tests, RLS/advisor review and end-to-end tests before deployment.
 
 **PREUVE D’ABORD — CSI | CƆUSƆUM INC**
+
+
+## City and terrestrial route network
+
+The database now contains:
+- `cities`: workspace-scoped city registry with country code, administrative areas, optional coordinates, source provenance and verification status.
+- `ports.city_id`: explicit city attachment, constrained to the same workspace as the port.
+- `land_routes`: named terrestrial corridors between two registered ports in the same workspace.
+- `land_route_stops`: ordered, workspace-consistent route stages linked to either a city or a port, with planned arrival/departure times and source provenance.
+- `land_route_events`: append-only operational event log for departures, arrivals, controls, incidents, document checks and delivery.
+
+All four new tables have RLS enabled. Read access is limited to active workspace roles; editing requires OWNER, ADMIN or EDITOR; route events are insert-only for authenticated editors. Composite foreign keys prevent cross-workspace route, city and port references. The schema contains no seeded ports, cities, routes, coordinates, distances or travel-time estimates: those must come from verified sources.
+
+Route records are corridor definitions, not proof that a particular vehicle has travelled them. Mission-level execution, driver GPS and real-time tracking require separate consent-gated integration.
