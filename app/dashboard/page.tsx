@@ -20,6 +20,7 @@ export default function DashboardPage() {
         </Link>
         <nav aria-label="Navigation du tableau de bord" className="dashboard-nav">
           <Link href="/">Accueil</Link>
+          <Link href="/reseau">Réseau & itinéraires</Link>
           <a href="#indicateurs" aria-current="page">Indicateurs</a>
           <a href="#activite">Activité</a>
           <a href="#sources">Sources</a>
