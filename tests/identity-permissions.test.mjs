@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { getPermissionCodes, hasPermission } from '../lib/identity/permissions.ts';
+import { getPermissionCodes, hasPermission } from '../lib/identity/permissions.mjs';
 
 test('permissions are resolved only from roles assigned to the organization membership', () => {
   const permissions = getPermissionCodes(
