@@ -17,7 +17,7 @@ Every module uses the same authenticated Supabase session and organisation conte
 | Port Intelligence | port_workspaces, port_workspace_memberships, cities, ports, port_zones, infrastructure_assets, port_projects, asset_source_links, asset_reviews, layer_catalog | Identity, RBAC, Evidence |
 | Route Network | land_routes, land_route_stops, land_route_events | Port Intelligence, Missions, Tracking, Evidence |
 | Regulatory | legal_sources, regulatory_articles, regulatory_obligations, customs_regimes, tax_categories, port_tariffs, exemptions, regulatory_updates, compliance_checks | Port Intelligence, Evidence |
-| Audit | audit_events | Identity, RBAC, Missions, Port Intelligence, Regulatory |
+| Audit | audit_events | Identity, RBAC, Missions, Port Intelligence, Route Network, Regulatory |
 
 ## Integration rules
 
@@ -56,6 +56,8 @@ At the 2027-01-01 integration review, Supabase exposed the expected public domai
 
 
 ## City and terrestrial route network
+
+Applied database migrations: `20270101031617_kogoji_city_and_terrestrial_route_network.sql` and `20270101031640_kogoji_route_event_stop_integrity.sql`.
 
 The database now contains:
 - `cities`: workspace-scoped city registry with country code, administrative areas, optional coordinates, source provenance and verification status.
