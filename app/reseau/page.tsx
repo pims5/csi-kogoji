@@ -128,7 +128,7 @@ export default async function NetworkPage({
           <Link href="/" className="dashboard-brand"><span>KƆGƆJI</span><i /><small>CSI | CƆUSƆUM INC</small></Link>
           <div className="network-languages">{(["fr", "en", "wo"] as Locale[]).map((lang) => <Link key={lang} href={`/reseau?lang=${lang}`} aria-current={locale === lang ? "page" : undefined}>{lang.toUpperCase()}</Link>)}</div>
         </header>
-        <section className="network-empty-state"><p className="dashboard-kicker">{t.eyebrow}</p><h1>{t.noAccess}</h1><p>{t.noAccessHint}</p><p className="network-panel-note">Initialisez votre espace pilote officiel pour commencer à rattacher les villes, les ports et les corridors terrestres.</p><form action={createPilotWorkspace}><button className="network-button" type="submit">Créer l’espace pilote CSI | KƆGƆJI — Sénégal</button></form><Link className="network-back-link" href="/">{t.login}</Link></section>
+        <section className="network-empty-state"><p className="dashboard-kicker">{t.eyebrow}</p><h1>{t.noAccess}</h1><p>{t.noAccessHint}</p><p className="network-panel-note">Connectez-vous pour initialiser votre espace pilote officiel et commencer à rattacher les villes, les ports et les corridors terrestres.</p><Link className="network-back-link" href="/">{t.login}</Link></section>
       </main>
     );
   }
@@ -145,7 +145,7 @@ export default async function NetworkPage({
     return (
       <main className="network-shell">
         <header className="network-topbar"><Link href="/" className="dashboard-brand"><span>KƆGƆJI</span><i /><small>CSI | CƆUSƆUM INC</small></Link></header>
-        <section className="network-empty-state"><p className="dashboard-kicker">{t.eyebrow}</p><h1>{t.noAccess}</h1><p>{t.noAccessHint}</p><Link className="network-button" href="/">{t.login}</Link></section>
+        <section className="network-empty-state"><p className="dashboard-kicker">{t.eyebrow}</p><h1>{t.noAccess}</h1><p>{t.noAccessHint}</p><p className="network-panel-note">Votre session est active. Créez votre espace pilote pour devenir son propriétaire et initialiser le réseau Sénégal.</p><form action={createPilotWorkspace}><button className="network-button" type="submit">Créer l’espace pilote CSI | KƆGƆJI — Sénégal</button></form><Link className="network-back-link" href="/">{t.home}</Link></section>
       </main>
     );
   }
@@ -195,7 +195,8 @@ export default async function NetworkPage({
           <div className="network-scope"><span>{t.scope}</span><strong>{t.land}</strong><small>{t.workspace}: {workspaceNames || workspaces.length}</small></div>
         </div>
 
-        {params.setup === "created" && <div className="network-alert"><strong>{locale === "en" ? "Pilot workspace created." : locale === "wo" ? "Espace pilote sos nañu ko." : "Espace pilote créé."}</strong><span>{locale === "en" ? "You are now registered as its owner." : locale === "wo" ? "Yaa nekk moom espace bi." : "Votre compte en est le propriétaire."}</span></div>}\n        {params.setup === "error" && <div className="network-alert"><strong>{locale === "en" ? "Workspace creation failed." : locale === "wo" ? "Sos espace bi antuwul." : "La création de l’espace a échoué."}</strong><span>{locale === "en" ? "Check your session and retry." : locale === "wo" ? "Seet sa connexion te nga jéemaat." : "Vérifiez votre session puis réessayez."}</span></div>}\n        {displayError && <div className="network-alert"><strong>{t.loadError}</strong><span>{t.sourceHint}</span></div>}
+        {params.setup === "created" && <div className="network-alert"><strong>{locale === "en" ? "Pilot workspace created." : locale === "wo" ? "Espace pilote sos nañu ko." : "Espace pilote créé."}</strong><span>{locale === "en" ? "You are now registered as its owner." : locale === "wo" ? "Yaa nekk moom espace bi." : "Votre compte en est le propriétaire."}</span></div>}
+        {params.setup === "error" && <div className="network-alert"><strong>{locale === "en" ? "Workspace creation failed." : locale === "wo" ? "Sos espace bi antuwul." : "La création de l’espace a échoué."}</strong><span>{locale === "en" ? "Check your session and retry." : locale === "wo" ? "Seet sa connexion te nga jéemaat." : "Vérifiez votre session puis réessayez."}</span></div>}\n        {displayError && <div className="network-alert"><strong>{t.loadError}</strong><span>{t.sourceHint}</span></div>}
 
         <section className="network-kpis" aria-label="Indicateurs du réseau">
           {[
