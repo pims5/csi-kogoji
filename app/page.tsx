@@ -60,7 +60,6 @@ export default function HomePage() {
               <button key={item} type="button" className={locale === item ? "locale active" : "locale"} onClick={() => setLocale(item)} aria-pressed={locale === item}>{item}</button>
             ))}
           </div>
-          <a className="login-link" href="/dashboard">{t.access}<span aria-hidden="true">↗</span></a>
         </div>
       </header>
 
