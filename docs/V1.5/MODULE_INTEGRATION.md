@@ -57,7 +57,7 @@ At the 2027-01-01 integration review, Supabase exposed the expected public domai
 
 ## City and terrestrial route network
 
-Applied database migrations: `20270101031617_kogoji_city_and_terrestrial_route_network.sql` and `20270101031640_kogoji_route_event_stop_integrity.sql`.
+Applied database migrations: `20270101031617_kogoji_city_and_terrestrial_route_network.sql`, `20270101031640_kogoji_route_event_stop_integrity.sql`, `20270101031745_kogoji_route_network_foreign_key_indexes.sql` and `20270101031759_kogoji_route_network_least_privilege_grants.sql`.
 
 The database now contains:
 - `cities`: workspace-scoped city registry with country code, administrative areas, optional coordinates, source provenance and verification status.
@@ -66,6 +66,6 @@ The database now contains:
 - `land_route_stops`: ordered, workspace-consistent route stages linked to either a city or a port, with planned arrival/departure times and source provenance.
 - `land_route_events`: append-only operational event log for departures, arrivals, controls, incidents, document checks and delivery.
 
-All four new tables have RLS enabled. Read access is limited to active workspace roles; editing requires OWNER, ADMIN or EDITOR; route events are insert-only for authenticated editors. Composite foreign keys prevent cross-workspace route, city and port references. The schema contains no seeded ports, cities, routes, coordinates, distances or travel-time estimates: those must come from verified sources.
+All four new tables have RLS enabled. Direct privileges are revoked from `anon` and `PUBLIC`; authenticated access is limited to the required table operations. Read access is limited to workspace members; editing requires OWNER, ADMIN or EDITOR; route events are insert-only for authenticated editors at both the SQL-grant and RLS-policy layers. Foreign-key indexes were added for the new relationships. Composite foreign keys prevent cross-workspace route, city and port references. The schema contains no seeded ports, cities, routes, coordinates, distances or travel-time estimates: those must come from verified sources.
 
 Route records are corridor definitions, not proof that a particular vehicle has travelled them. Mission-level execution, driver GPS and real-time tracking require separate consent-gated integration.
