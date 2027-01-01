@@ -84,6 +84,18 @@ export default function HomePage() {
           <a href="#services">{locale === "EN" ? "Services" : locale === "WO" ? "Liggéey yi" : "Services"}</a>
           <a href="#principle">{locale === "EN" ? "Our principle" : locale === "WO" ? "Sunu ndigël" : "Notre principe"}</a>
         </nav>
+        <details className="mobile-menu">
+          <summary aria-label={locale === "EN" ? "Open navigation" : locale === "WO" ? "Ubbil menu" : "Ouvrir la navigation"}>
+            <span className="menu-lines"><i /><i /></span>
+            <span>{locale === "EN" ? "Menu" : locale === "WO" ? "Menu" : "Menu"}</span>
+          </summary>
+          <nav className="mobile-nav" aria-label="Navigation mobile">
+            <a href="#vision">{locale === "EN" ? "Vision" : locale === "WO" ? "Xalaat" : "Vision"}</a>
+            <a href="#services">{locale === "EN" ? "Services" : locale === "WO" ? "Liggéey yi" : "Services"}</a>
+            <a href="#principle">{locale === "EN" ? "Our principle" : locale === "WO" ? "Sunu ndigël" : "Notre principe"}</a>
+            <a href="#access">{t.access}</a>
+          </nav>
+        </details>
         <div className="top-actions">
           <div className="locale-switch" aria-label="Choisir la langue">
             {locales.map((item) => (
