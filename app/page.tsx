@@ -98,6 +98,7 @@ export default function HomePage() {
             <a href="#principle">{t.navPrinciple}</a>
             <a href="#access">{t.access}</a>
             <a href="/dashboard">Tableau de bord</a>
+            <a href="/reseau">Réseau & itinéraires</a>
           </nav>
         </details>
 
