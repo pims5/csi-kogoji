@@ -76,7 +76,7 @@ export default function HomePage() {
           <div className="hero-footnote"><span className="line" />{t.note}</div>
         </div>
 
-        <div className="visual-stage" role="img" aria-label="Univers visuel conceptuel de KƆGƆJI">
+        <div className="visual-stage" role="img" aria-label="Schéma conceptuel d'un réseau logistique terrestre KƆGƆJI">
           <div className="visual-grain" />
           <div className="sun-halo" />
           <div className="sun-disc" />
@@ -84,13 +84,19 @@ export default function HomePage() {
           <div className="distant-shore"><i /><i /><i /><i /><i /><i /></div>
           <div className="sea sea-back" />
           <div className="sea sea-front" />
-          <div className="ship-illustration" aria-hidden="true">
-            <div className="ship-top"><span /><span /><span /></div>
-            <div className="ship-deck" />
-            <div className="ship-hull" />
-            <div className="ship-shadow" />
+          <div className="land-terminal-visual" aria-hidden="true">
+            <div className="terminal-orbit terminal-orbit-one" />
+            <div className="terminal-orbit terminal-orbit-two" />
+            <div className="terminal-grid" />
+            <div className="terminal-route terminal-route-a"><i /><i /><i /></div>
+            <div className="terminal-route terminal-route-b"><i /><i /></div>
+            <div className="terminal-hub"><span>CSI</span><b>KƆGƆJI</b><small>TERRE · FLUX · PREUVE</small></div>
+            <div className="terminal-node terminal-node-one"><i /><span>ORIGINE</span><b>01</b></div>
+            <div className="terminal-node terminal-node-two"><i /><span>CONTRÔLE</span><b>02</b></div>
+            <div className="terminal-node terminal-node-three"><i /><span>DESTINATION</span><b>03</b></div>
+            <div className="terminal-coordinate">14° 43' N&nbsp;&nbsp; 17° 28' W</div>
           </div>
-          <div className="visual-caption"><span>KƆGƆJI</span><span>LAND · FLOW · TRACEABILITY</span></div>
+          <div className="visual-caption"><span>KƆGƆJI</span><span>LAND · NETWORK · TRACEABILITY</span></div>
           <div className="visual-vertical">TERRE · FLUX · TRAÇABILITÉ</div>
           <div className="visual-orbit" />
         </div>
