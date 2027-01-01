@@ -72,7 +72,6 @@ create table public.land_route_stops (
   created_at timestamptz not null default now(),
   unique (workspace_id, id),
   unique (route_id, sequence_no),
-  unique (workspace_id, route_id, id),
   check ((city_id is not null)::integer + (port_id is not null)::integer = 1),
   check (planned_arrival_at is null or planned_departure_at is null or planned_departure_at >= planned_arrival_at),
   foreign key (workspace_id, route_id) references public.land_routes(workspace_id, id) on delete restrict,
@@ -96,8 +95,8 @@ create table public.land_route_events (
   verification_status text not null default 'UNVERIFIED'
     check (verification_status in ('VERIFIED','UNVERIFIED','DISPUTED')),
   foreign key (workspace_id, route_id) references public.land_routes(workspace_id, id) on delete restrict,
-  foreign key (workspace_id, route_id, stop_id)
-    references public.land_route_stops(workspace_id, route_id, id) on delete restrict
+  foreign key (workspace_id, stop_id)
+    references public.land_route_stops(workspace_id, id) on delete restrict
 );
 
 create index land_routes_workspace_status_idx on public.land_routes(workspace_id, status);
