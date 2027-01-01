@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { createClient } from "../../lib/supabase/server";
-import { createPilotWorkspace } from "./actions";
+import { createCity, createPilotWorkspace } from "./actions";
 
 type Locale = "fr" | "en" | "wo";
 type PortRow = {
@@ -43,6 +43,7 @@ const copy = {
     footer: "PREUVE D'ABORD", created: "Produit de CSI | CƆUSƆUM INC",
     mapTitle: "Vue du réseau", mapHint: "Schéma de navigation — aucune position géographique n'est simulée.",
     allWorkspaces: "Tous vos espaces de travail", type: "TYPE", city: "VILLE", country: "PAYS",
+    addCity: "Ajouter une ville", addCityHint: "Une source consultable est obligatoire. Toute ville créée reste non vérifiée jusqu’à validation.", workspaceSelect: "Espace", cityName: "Nom officiel de la ville", countryCode: "Code pays ISO-2", region1: "Région / subdivision", region2: "Département / district", latitude: "Latitude (facultatif)", longitude: "Longitude (facultatif)", sourceTitle: "Titre de la source", sourcePublisher: "Émetteur / organisme", sourceType: "Type de source", sourceUrl: "Lien officiel ou vérifiable", sourcePublishedAt: "Date de publication", sourceReliability: "Fiabilité estimée", sourceNotes: "Notes de provenance", submitCity: "Enregistrer la ville", cityCreated: "Ville enregistrée avec sa source. Statut : non vérifiée.", cityError: "Enregistrement impossible. Vérifiez les champs, vos droits et l’unicité de la ville."
   },
   en: {
     home: "Home", dashboard: "Dashboard", eyebrow: "CSI / KƆGƆJI / INFRASTRUCTURE",
@@ -62,6 +63,7 @@ const copy = {
     footer: "EVIDENCE FIRST", created: "A CSI | CƆUSƆUM INC product",
     mapTitle: "Network overview", mapHint: "Navigation schematic — no geographic positions are simulated.",
     allWorkspaces: "All your workspaces", type: "TYPE", city: "CITY", country: "COUNTRY",
+    addCity: "Add a city", addCityHint: "A reachable source is required. New cities remain unverified until reviewed.", workspaceSelect: "Workspace", cityName: "Official city name", countryCode: "ISO-2 country code", region1: "Region / subdivision", region2: "Department / district", latitude: "Latitude (optional)", longitude: "Longitude (optional)", sourceTitle: "Source title", sourcePublisher: "Publisher / institution", sourceType: "Source type", sourceUrl: "Official or verifiable link", sourcePublishedAt: "Publication date", sourceReliability: "Estimated reliability", sourceNotes: "Provenance notes", submitCity: "Save city", cityCreated: "City and source saved. Status: unverified.", cityError: "Could not save. Check the fields, your access and possible duplicates."
   },
   wo: {
     home: "Dal", dashboard: "Tablo bord", eyebrow: "CSI / KƆGƆJI / INFRASTRUCTURE",
@@ -81,6 +83,7 @@ const copy = {
     footer: "SEEDE JËKK", created: "Produit bu CSI | CƆUSƆUM INC",
     mapTitle: "Xool réseau bi", mapHint: "Schéma rekk — duñu wone fu dëkk yi nekk ci dëgg.",
     allWorkspaces: "Sa espace yépp", type: "MELLO", city: "DËKK", country: "RÉEW",
+    addCity: "Bind dëkk bu bees", addCityHint: "War nga joxe benn source bu ñu man a seet. Dëkk bi dina des UNVERIFIED ba ñu ko seetlu.", workspaceSelect: "Espace", cityName: "Tur bu dëkk bi", countryCode: "Code réew ISO-2", region1: "Réjioŋ / wàll", region2: "Département / district", latitude: "Latitude (bu amee)", longitude: "Longitude (bu amee)", sourceTitle: "Tur source bi", sourcePublisher: "Kañ moo ko génne", sourceType: "Xeetu source", sourceUrl: "Lien bu wóor", sourcePublishedAt: "Bés biñ ko génne", sourceReliability: "Wóorug source", sourceNotes: "Xibaar ci source bi", submitCity: "Denc dëkk bi", cityCreated: "Dëkk bi ak source bi denc nañu leen. UNVERIFIED.", cityError: "Denc antuwul. Seetal champs yi, sa sañ-sañ ak dëkk bu bokk tur."
   },
 } satisfies Record<Locale, Record<string, string>>;
 
@@ -136,6 +139,7 @@ export default async function NetworkPage({
   const memberships = await supabase.from("port_workspace_memberships")
     .select("workspace_id, role").eq("user_id", authData.user.id).eq("status", "ACTIVE");
   const workspaceIds = [...new Set((memberships.data ?? []).map((item: { workspace_id: string }) => item.workspace_id))];
+  const editableWorkspaceIds = new Set((memberships.data ?? []).filter((item: { workspace_id: string; role: string }) => ["OWNER", "ADMIN", "EDITOR"].includes(item.role)).map((item: { workspace_id: string }) => item.workspace_id));
 
   if (memberships.error) {
     return <main className="network-shell"><section className="network-empty-state"><p className="dashboard-kicker">{t.eyebrow}</p><h1>{t.loadError}</h1><p>{memberships.error.message}</p></section></main>;
@@ -168,6 +172,7 @@ export default async function NetworkPage({
   const routes = (routesResult.data ?? []) as RouteRow[];
   const events = (eventsResult.data ?? []) as RouteEventRow[];
   const workspaces = workspacesResult.data ?? [];
+  const editableWorkspaces = workspaces.filter((workspace: { id: string }) => editableWorkspaceIds.has(workspace.id));
   const portById = new Map(ports.map((port) => [port.id, port]));
   const cityById = new Map(cities.map((city) => [city.id, city]));
   const routeIds = routes.map((route) => route.id);
@@ -196,7 +201,9 @@ export default async function NetworkPage({
         </div>
 
         {params.setup === "created" && <div className="network-alert"><strong>{locale === "en" ? "Pilot workspace created." : locale === "wo" ? "Espace pilote sos nañu ko." : "Espace pilote créé."}</strong><span>{locale === "en" ? "You are now registered as its owner." : locale === "wo" ? "Yaa nekk moom espace bi." : "Votre compte en est le propriétaire."}</span></div>}
-        {params.setup === "error" && <div className="network-alert"><strong>{locale === "en" ? "Workspace creation failed." : locale === "wo" ? "Sos espace bi antuwul." : "La création de l’espace a échoué."}</strong><span>{locale === "en" ? "Check your session and retry." : locale === "wo" ? "Seet sa connexion te nga jéemaat." : "Vérifiez votre session puis réessayez."}</span></div>}\n        {displayError && <div className="network-alert"><strong>{t.loadError}</strong><span>{t.sourceHint}</span></div>}
+        {params.setup === "error" && <div className="network-alert"><strong>{locale === "en" ? "Workspace creation failed." : locale === "wo" ? "Sos espace bi antuwul." : "La création de l’espace a échoué."}</strong><span>{locale === "en" ? "Check your session and retry." : locale === "wo" ? "Seet sa connexion te nga jéemaat." : "Vérifiez votre session puis réessayez."}</span></div>}
+        {params.city === "created" && <div className="network-alert"><strong>{t.cityCreated}</strong></div>}
+        {params.city === "error" && <div className="network-alert"><strong>{t.cityError}</strong></div>}\n        {displayError && <div className="network-alert"><strong>{t.loadError}</strong><span>{t.sourceHint}</span></div>}
 
         <section className="network-kpis" aria-label="Indicateurs du réseau">
           {[
@@ -231,6 +238,27 @@ export default async function NetworkPage({
 
         <section className="network-panel">
           <div className="network-panel-heading"><div><p className="dashboard-kicker">03 / CITY REGISTRY</p><h2>{t.citiesTitle}</h2></div><span>{total(cityCount.count)} · {t.cities}</span></div>
+          {editableWorkspaces.length > 0 && <form action={createCity} className="network-create-form">
+            <div className="network-create-heading"><strong>{t.addCity}</strong><p>{t.addCityHint}</p></div>
+            <input type="hidden" name="locale" value={locale} />
+            <div className="network-create-grid">
+              <label>{t.workspaceSelect}<select name="workspace_id" required defaultValue={editableWorkspaces[0]?.id}>{editableWorkspaces.map((workspace: { id: string; name: string }) => <option key={workspace.id} value={workspace.id}>{workspace.name}</option>)}</select></label>
+              <label>{t.cityName}<input name="name" minLength={2} maxLength={160} required /></label>
+              <label>{t.countryCode}<input name="country_code" defaultValue="SN" minLength={2} maxLength={2} pattern="[A-Za-z]{2}" required /></label>
+              <label>{t.region1}<input name="admin_area_1" maxLength={160} /></label>
+              <label>{t.region2}<input name="admin_area_2" maxLength={160} /></label>
+              <label>{t.latitude}<input name="latitude" type="number" step="any" min="-90" max="90" /></label>
+              <label>{t.longitude}<input name="longitude" type="number" step="any" min="-180" max="180" /></label>
+              <label>{t.sourceTitle}<input name="source_title" minLength={3} required /></label>
+              <label>{t.sourcePublisher}<input name="source_publisher" minLength={2} required /></label>
+              <label>{t.sourceType}<select name="source_type" defaultValue="GOVERNMENT"><option value="OFFICIAL">OFFICIAL</option><option value="GOVERNMENT">GOVERNMENT</option><option value="INTERNATIONAL_ORG">INTERNATIONAL_ORG</option><option value="ACADEMIC">ACADEMIC</option><option value="OPERATOR">OPERATOR</option><option value="MEDIA">MEDIA</option><option value="OTHER">OTHER</option></select></label>
+              <label>{t.sourceUrl}<input name="source_url" type="url" placeholder="https://" required /></label>
+              <label>{t.sourcePublishedAt}<input name="source_published_at" type="date" /></label>
+              <label>{t.sourceReliability}<select name="source_reliability" defaultValue="C"><option value="A">A</option><option value="B">B</option><option value="C">C</option><option value="D">D</option></select></label>
+              <label className="network-create-wide">{t.sourceNotes}<textarea name="source_notes" rows={2} /></label>
+            </div>
+            <button className="network-button" type="submit">{t.submitCity}</button>
+          </form>}
           {cities.length ? <div className="network-city-grid">{cities.map((city) => <article className="network-city-card" key={city.id}><span>{city.country_code}</span><strong>{city.name}</strong><small>{city.admin_area_1 ?? "—"}</small><em>{verificationLabel(city.verification_status, t)}</em></article>)}</div> : <div className="network-empty-inline"><strong>{t.noData}</strong><p>{t.noDataHint}</p></div>}
         </section>
 
