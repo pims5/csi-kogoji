@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { createClient } from "@/lib/supabase/server";
+import { createClient } from "../../lib/supabase/server";
 
 type Locale = "fr" | "en" | "wo";
 type PortRow = {
@@ -134,7 +134,7 @@ export default async function NetworkPage({
 
   const memberships = await supabase.from("port_workspace_memberships")
     .select("workspace_id, role").eq("user_id", authData.user.id).eq("status", "ACTIVE");
-  const workspaceIds = [...new Set((memberships.data ?? []).map((item) => item.workspace_id))];
+  const workspaceIds = [...new Set((memberships.data ?? []).map((item: { workspace_id: string }) => item.workspace_id))];
 
   if (memberships.error) {
     return <main className="network-shell"><section className="network-empty-state"><p className="dashboard-kicker">{t.eyebrow}</p><h1>{t.loadError}</h1><p>{memberships.error.message}</p></section></main>;
@@ -176,7 +176,7 @@ export default async function NetworkPage({
   const stops = (stopsResult.data ?? []) as StopRow[];
   const stopsByRoute = new Map<string, StopRow[]>();
   for (const stop of stops) stopsByRoute.set(stop.route_id, [...(stopsByRoute.get(stop.route_id) ?? []), stop]);
-  const workspaceNames = workspaces.map((workspace) => workspace.name).join(" · ");
+  const workspaceNames = workspaces.map((workspace: { name: string }) => workspace.name).join(" · ");
   const total = (value: number | null) => value === null ? "—" : value.toLocaleString(locale);
   const displayError = hasReadError || Boolean(stopsResult.error);
 
