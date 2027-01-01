@@ -467,3 +467,13 @@ h1 em{font-style:normal;color:#c8d5cd}
 @media(max-width:850px){.network-heading{align-items:flex-start;flex-direction:column}.network-scope{width:100%}.network-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.network-city-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){.network-topbar{height:66px;padding-inline:15px;gap:10px}.network-nav{display:none}.network-content{padding:32px 16px 25px}.network-kpis{gap:8px}.network-kpi{padding:14px}.network-kpi strong{font-size:29px}.network-panel{padding:15px}.network-panel-heading{align-items:flex-start;flex-direction:column;gap:7px}.network-panel-heading>span{text-align:left}.network-schematic{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;padding:18px 0}.network-schematic-line{display:none}.network-node{padding:11px}.network-city-grid,.network-route-list{grid-template-columns:1fr}.network-source-note{align-items:flex-start;flex-direction:column;padding:17px}.network-languages a{padding:7px 6px;font-size:8px}}
 @media(prefers-reduced-motion:reduce){.network-shell *{scroll-behavior:auto!important;transition-duration:.01ms!important;animation-duration:.01ms!important}}
+
+.network-event-list{border-top:1px solid rgba(255,255,255,.1)}
+.network-event{display:grid;grid-template-columns:10px minmax(150px,1fr) auto auto;align-items:center;gap:13px;padding:14px 5px;border-bottom:1px solid rgba(255,255,255,.07)}
+.network-event>i{width:8px;height:8px;border-radius:50%;background:var(--kogoji-primary);box-shadow:0 0 10px rgba(255,121,0,.35)}
+.network-event strong,.network-event small{display:block}
+.network-event strong{font-size:11px}
+.network-event small{margin-top:4px;color:#888;font-size:9px}
+.network-event time{color:#aaa;font-size:9px;white-space:nowrap}
+.network-event-proof{padding:6px 8px;border:1px solid rgba(255,181,46,.25);border-radius:20px;color:var(--kogoji-gold);font-size:8px;white-space:nowrap}
+@media(max-width:650px){.network-event{grid-template-columns:9px 1fr auto;gap:9px}.network-event time{grid-column:2;grid-row:2}.network-event-proof{grid-column:3;grid-row:1/3;white-space:normal;text-align:center;max-width:92px}}
