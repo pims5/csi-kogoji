@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { createClient } from "../../lib/supabase/server";
+import { createPilotWorkspace } from "./actions";
 
 type Locale = "fr" | "en" | "wo";
 type PortRow = {
@@ -127,7 +128,7 @@ export default async function NetworkPage({
           <Link href="/" className="dashboard-brand"><span>KƆGƆJI</span><i /><small>CSI | CƆUSƆUM INC</small></Link>
           <div className="network-languages">{(["fr", "en", "wo"] as Locale[]).map((lang) => <Link key={lang} href={`/reseau?lang=${lang}`} aria-current={locale === lang ? "page" : undefined}>{lang.toUpperCase()}</Link>)}</div>
         </header>
-        <section className="network-empty-state"><p className="dashboard-kicker">{t.eyebrow}</p><h1>{t.noAccess}</h1><p>{t.noAccessHint}</p><Link className="network-button" href="/">{t.login}</Link></section>
+        <section className="network-empty-state"><p className="dashboard-kicker">{t.eyebrow}</p><h1>{t.noAccess}</h1><p>{t.noAccessHint}</p><p className="network-panel-note">Initialisez votre espace pilote officiel pour commencer à rattacher les villes, les ports et les corridors terrestres.</p><form action={createPilotWorkspace}><button className="network-button" type="submit">Créer l’espace pilote CSI | KƆGƆJI — Sénégal</button></form><Link className="network-back-link" href="/">{t.login}</Link></section>
       </main>
     );
   }
