@@ -9,8 +9,9 @@ type PortRow = {
 };
 type CityRow = {
   id: string; workspace_id: string; name: string; country_code: string;
-  admin_area_1: string | null; verification_status: string;
+  admin_area_1: string | null; source_id: string | null; verification_status: string;
 };
+type SourceRow = { id: string; workspace_id: string; title: string; publisher: string | null; source_url: string | null; reliability: string; };
 type RouteRow = {
   id: string; workspace_id: string; name: string; code: string; status: string;
   verification_status: string; origin_port_id: string; destination_port_id: string;
@@ -35,7 +36,7 @@ const copy = {
     noDataHint: "Les ports, villes et itinéraires apparaîtront ici après leur création et leur vérification.",
     origin: "Départ", destination: "Arrivée", stages: "ÉTAPES", verification: "VÉRIFICATION",
     verified: "Vérifié", unverified: "Non vérifié", disputed: "Contesté", expired: "Expiré",
-    status: "STATUT", source: "SOURCE & FIABILITÉ",
+    status: "STATUT", source: "SOURCE & FIABILITÉ", sourceMissing: "Source non renseignée",
     sourceHint: "Les coordonnées, distances, délais et points de contrôle ne sont pas inventés. Ils devront être rattachés à une source officielle ou à une preuve vérifiable.",
     eventsTitle: "Journal de parcours", eventsEmpty: "Aucun événement enregistré.", evidence: "Preuve jointe", noEvidence: "Preuve non renseignée",
     noAccess: "Aucun espace de travail autorisé", noAccessHint: "Connectez-vous avec un compte membre d'un espace KƆGƆJI pour consulter son réseau.",
@@ -55,7 +56,7 @@ const copy = {
     noDataHint: "Ports, cities and routes will appear here once created and verified.",
     origin: "Origin", destination: "Destination", stages: "STAGES", verification: "VERIFICATION",
     verified: "Verified", unverified: "Unverified", disputed: "Disputed", expired: "Expired",
-    status: "STATUS", source: "SOURCE & RELIABILITY",
+    status: "STATUS", source: "SOURCE & RELIABILITY", sourceMissing: "No source recorded",
     sourceHint: "Coordinates, distances, travel times and checkpoints are never fabricated. They must be linked to an official source or verifiable evidence.",
     eventsTitle: "Route activity log", eventsEmpty: "No events recorded.", evidence: "Evidence attached", noEvidence: "No evidence reference",
     noAccess: "No authorized workspace", noAccessHint: "Sign in with an account that belongs to a KƆGƆJI workspace to view its network.",
@@ -75,7 +76,7 @@ const copy = {
     noDataHint: "Port yi, dëkk yi ak yoon yi dinañu feeñ boo leen bindee te seetlu leen.",
     origin: "Fu mu tàmbalee", destination: "Fu mu yem", stages: "ÉTAPE YI", verification: "SEETLU",
     verified: "Seetlu nañu ko", unverified: "Seetluwul", disputed: "Am na werante", expired: "Jeex na",
-    status: "TAXAWAAY", source: "SOURCE AK WÓOR",
+    status: "TAXAWAAY", source: "SOURCE AK WÓOR", sourceMissing: "Source bindagul",
     sourceHint: "Dëkk, distance, waxtu ak barab yuñ seet duñu leen sos. War nañu jóge ci source bu wóor walla seede buñ man a seet.",
     eventsTitle: "Jëf yi ci yoon wi", eventsEmpty: "Amul jëf yuñ bind.", evidence: "Seede am na", noEvidence: "Seede bindagul",
     noAccess: "Amul espace buñ la may", noAccessHint: "Duggal ci compte bu bokk ci espace KƆGƆJI ngir gis réseau bi.",
@@ -154,23 +155,26 @@ export default async function NetworkPage({
     );
   }
 
-  const [workspacesResult, portsResult, citiesResult, routesResult, eventsResult, portCount, cityCount, routeCount, stopCount] = await Promise.all([
+  const [workspacesResult, portsResult, citiesResult, routesResult, eventsResult, sourcesResult, portCount, cityCount, routeCount, stopCount] = await Promise.all([
     supabase.from("port_workspaces").select("id, name, slug").in("id", workspaceIds).order("name"),
     supabase.from("ports").select("id, workspace_id, name, code, port_type, country_code, city_id, status").in("workspace_id", workspaceIds).order("name").limit(100),
-    supabase.from("cities").select("id, workspace_id, name, country_code, admin_area_1, verification_status").in("workspace_id", workspaceIds).order("name").limit(100),
+    supabase.from("cities").select("id, workspace_id, name, country_code, admin_area_1, source_id, verification_status").in("workspace_id", workspaceIds).order("name").limit(100),
     supabase.from("land_routes").select("id, workspace_id, name, code, status, verification_status, origin_port_id, destination_port_id").in("workspace_id", workspaceIds).order("name").limit(100),
     supabase.from("land_route_events").select("id, route_id, stop_id, event_type, occurred_at, verification_status, evidence_reference").in("workspace_id", workspaceIds).order("occurred_at", { ascending: false }).limit(12),
+    supabase.from("data_sources").select("id, workspace_id, title, publisher, source_url, reliability").in("workspace_id", workspaceIds).order("title").limit(200),
     supabase.from("ports").select("id", { count: "exact", head: true }).in("workspace_id", workspaceIds),
     supabase.from("cities").select("id", { count: "exact", head: true }).in("workspace_id", workspaceIds),
     supabase.from("land_routes").select("id", { count: "exact", head: true }).in("workspace_id", workspaceIds),
     supabase.from("land_route_stops").select("id", { count: "exact", head: true }).in("workspace_id", workspaceIds),
   ]);
 
-  const hasReadError = [workspacesResult, portsResult, citiesResult, routesResult, eventsResult, portCount, cityCount, routeCount, stopCount].some((result) => result.error);
+  const hasReadError = [workspacesResult, portsResult, citiesResult, routesResult, eventsResult, sourcesResult, portCount, cityCount, routeCount, stopCount].some((result) => result.error);
   const ports = (portsResult.data ?? []) as PortRow[];
   const cities = (citiesResult.data ?? []) as CityRow[];
   const routes = (routesResult.data ?? []) as RouteRow[];
   const events = (eventsResult.data ?? []) as RouteEventRow[];
+  const sources = (sourcesResult.data ?? []) as SourceRow[];
+  const sourceById = new Map(sources.map((source) => [source.id, source]));
   const workspaces = workspacesResult.data ?? [];
   const editableWorkspaces = workspaces.filter((workspace: { id: string }) => editableWorkspaceIds.has(workspace.id));
   const portById = new Map(ports.map((port) => [port.id, port]));
@@ -259,7 +263,7 @@ export default async function NetworkPage({
             </div>
             <button className="network-button" type="submit">{t.submitCity}</button>
           </form>}
-          {cities.length ? <div className="network-city-grid">{cities.map((city) => <article className="network-city-card" key={city.id}><span>{city.country_code}</span><strong>{city.name}</strong><small>{city.admin_area_1 ?? "—"}</small><em>{verificationLabel(city.verification_status, t)}</em></article>)}</div> : <div className="network-empty-inline"><strong>{t.noData}</strong><p>{t.noDataHint}</p></div>}
+          {cities.length ? <div className="network-city-grid">{cities.map((city) => <article className="network-city-card" key={city.id}><span>{city.country_code}</span><strong>{city.name}</strong><small>{city.admin_area_1 ?? "—"}</small><em>{verificationLabel(city.verification_status, t)}</em>{city.source_id && sourceById.get(city.source_id)?.source_url ? <a className="network-city-source" href={sourceById.get(city.source_id)?.source_url ?? "#"} target="_blank" rel="noreferrer">{sourceById.get(city.source_id)?.title} · {sourceById.get(city.source_id)?.publisher ?? "—"} · {sourceById.get(city.source_id)?.reliability}</a> : <small>{t.sourceMissing}</small>}</article>)}</div> : <div className="network-empty-inline"><strong>{t.noData}</strong><p>{t.noDataHint}</p></div>}
         </section>
 
         <section className="network-panel">
