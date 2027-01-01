@@ -1,12 +1,11 @@
-function requiredEnv(name: 'NEXT_PUBLIC_SUPABASE_URL' | 'NEXT_PUBLIC_SUPABASE_ANON_KEY'): string {
-  const value = process.env[name];
-  if (!value) throw new Error(`Missing required environment variable: ${name}`);
-  return value;
-}
-
 export function getSupabasePublicConfig() {
-  const url = requiredEnv('NEXT_PUBLIC_SUPABASE_URL');
-  const anonKey = requiredEnv('NEXT_PUBLIC_SUPABASE_ANON_KEY');
+  // Keep these as direct property reads so Next.js can inline public env values
+  // into browser bundles at build time.
+  const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
+  const anonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
+
+  if (!url) throw new Error('Missing required environment variable: NEXT_PUBLIC_SUPABASE_URL');
+  if (!anonKey) throw new Error('Missing required environment variable: NEXT_PUBLIC_SUPABASE_ANON_KEY');
 
   try {
     new URL(url);
