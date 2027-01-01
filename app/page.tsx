@@ -87,6 +87,7 @@ export default function HomePage() {
           <a href="#services">{t.navServices}</a>
           <a href="#principle">{t.navPrinciple}</a>
           <a href="/dashboard">Tableau de bord</a>
+          <a href="/reseau">Réseau & itinéraires</a>
         </nav>
 
         <details className="mobile-menu">
