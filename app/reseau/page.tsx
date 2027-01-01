@@ -116,7 +116,7 @@ function portTypeLabel(type: string) {
 export default async function NetworkPage({
   searchParams,
 }: {
-  searchParams: Promise<{ lang?: string; setup?: string }>;
+  searchParams: Promise<{ lang?: string; setup?: string; city?: string }>;
 }) {
   const params = await searchParams;
   const locale: Locale = params.lang === "en" || params.lang === "wo" ? params.lang : "fr";
