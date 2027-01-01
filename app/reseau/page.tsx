@@ -191,7 +191,7 @@ export default async function NetworkPage({
       <div className="network-content">
         <div className="network-heading">
           <div><p className="dashboard-kicker">{t.eyebrow}</p><h1>{t.title}<span>.</span></h1><p className="dashboard-lead">{t.intro}</p></div>
-          <div className="network-scope"><span>{t.scope}</span><strong>{t.land}</strong><small>{t.workspace}: {workspaces.length}</small></div>
+          <div className="network-scope"><span>{t.scope}</span><strong>{t.land}</strong><small>{t.workspace}: {workspaceNames || workspaces.length}</small></div>
         </div>
 
         {displayError && <div className="network-alert"><strong>{t.loadError}</strong><span>{t.sourceHint}</span></div>}
