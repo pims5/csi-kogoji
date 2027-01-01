@@ -80,3 +80,26 @@ export async function createCity(formData: FormData) {
   revalidatePath('/reseau');
   redirect(`/reseau?city=created&lang=${locale}`);
 }
+
+ 
+export async function verifyCity(formData: FormData) {
+  const supabase = await createClient();
+  const { data: authData, error: authError } = await supabase.auth.getUser();
+  const localeValue = String(formData.get('locale') ?? 'fr');
+  const locale = locales.has(localeValue) ? localeValue : 'fr';
+  if (authError || !authData.user) redirect('/');
+
+  const cityId = String(formData.get('city_id') ?? '');
+  const workspaceId = String(formData.get('workspace_id') ?? '');
+  const uuid = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
+  if (!uuid.test(cityId) || !uuid.test(workspaceId)) redirect(`/reseau?verify=error&lang=${locale}`);
+
+  const { error } = await supabase.from('cities')
+    .update({ verification_status: 'VERIFIED' })
+    .eq('id', cityId)
+    .eq('workspace_id', workspaceId);
+
+  if (error) redirect(`/reseau?verify=error&lang=${locale}`);
+  revalidatePath('/reseau');
+  redirect(`/reseau?verify=success&lang=${locale}`);
+}
