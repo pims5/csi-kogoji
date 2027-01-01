@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { createClient } from "../../lib/supabase/server";
-import { createCity, createPilotWorkspace } from "./actions";
+import { createCity, createPilotWorkspace, verifyCity } from "./actions";
 
 type Locale = "fr" | "en" | "wo";
 type PortRow = {
@@ -9,7 +9,7 @@ type PortRow = {
 };
 type CityRow = {
   id: string; workspace_id: string; name: string; country_code: string;
-  admin_area_1: string | null; source_id: string | null; verification_status: string;
+  admin_area_1: string | null; source_id: string | null; verification_status: string; created_by: string | null; verified_at: string | null;
 };
 type SourceRow = { id: string; workspace_id: string; title: string; publisher: string | null; source_url: string | null; reliability: string; };
 type RouteRow = {
@@ -44,7 +44,7 @@ const copy = {
     footer: "PREUVE D'ABORD", created: "Produit de CSI | CƆUSƆUM INC",
     mapTitle: "Vue du réseau", mapHint: "Schéma de navigation — aucune position géographique n'est simulée.",
     allWorkspaces: "Tous vos espaces de travail", type: "TYPE", city: "VILLE", country: "PAYS",
-    addCity: "Ajouter une ville", addCityHint: "Une source consultable est obligatoire. Toute ville créée reste non vérifiée jusqu’à validation.", workspaceSelect: "Espace", cityName: "Nom officiel de la ville", countryCode: "Code pays ISO-2", region1: "Région / subdivision", region2: "Département / district", latitude: "Latitude (facultatif)", longitude: "Longitude (facultatif)", sourceTitle: "Titre de la source", sourcePublisher: "Émetteur / organisme", sourceType: "Type de source", sourceUrl: "Lien officiel ou vérifiable", sourcePublishedAt: "Date de publication", sourceReliability: "Fiabilité estimée", sourceNotes: "Notes de provenance", submitCity: "Enregistrer la ville", cityCreated: "Ville enregistrée avec sa source. Statut : non vérifiée.", cityError: "Enregistrement impossible. Vérifiez les champs, vos droits et l’unicité de la ville."
+    addCity: "Ajouter une ville", addCityHint: "Une source consultable est obligatoire. Toute ville créée reste non vérifiée jusqu’à validation.", workspaceSelect: "Espace", cityName: "Nom officiel de la ville", countryCode: "Code pays ISO-2", region1: "Région / subdivision", region2: "Département / district", latitude: "Latitude (facultatif)", longitude: "Longitude (facultatif)", sourceTitle: "Titre de la source", sourcePublisher: "Émetteur / organisme", sourceType: "Type de source", sourceUrl: "Lien officiel ou vérifiable", sourcePublishedAt: "Date de publication", sourceReliability: "Fiabilité estimée", sourceNotes: "Notes de provenance", submitCity: "Enregistrer la ville", cityCreated: "Ville enregistrée avec sa source. Statut : non vérifiée.", cityError: "Enregistrement impossible. Vérifiez les champs, vos droits et l’unicité de la ville.", verify: "Valider cette ville", verifyHint: "Validation réservée à un propriétaire ou administrateur différent du créateur.", verifySuccess: "Ville officiellement vérifiée. La décision est journalisée.", verifyError: "Validation refusée. Vérifiez votre rôle et assurez-vous de ne pas être le créateur de cette fiche.", verifiedAt: "Validée le"
   },
   en: {
     home: "Home", dashboard: "Dashboard", eyebrow: "CSI / KƆGƆJI / INFRASTRUCTURE",
@@ -64,7 +64,7 @@ const copy = {
     footer: "EVIDENCE FIRST", created: "A CSI | CƆUSƆUM INC product",
     mapTitle: "Network overview", mapHint: "Navigation schematic — no geographic positions are simulated.",
     allWorkspaces: "All your workspaces", type: "TYPE", city: "CITY", country: "COUNTRY",
-    addCity: "Add a city", addCityHint: "A reachable source is required. New cities remain unverified until reviewed.", workspaceSelect: "Workspace", cityName: "Official city name", countryCode: "ISO-2 country code", region1: "Region / subdivision", region2: "Department / district", latitude: "Latitude (optional)", longitude: "Longitude (optional)", sourceTitle: "Source title", sourcePublisher: "Publisher / institution", sourceType: "Source type", sourceUrl: "Official or verifiable link", sourcePublishedAt: "Publication date", sourceReliability: "Estimated reliability", sourceNotes: "Provenance notes", submitCity: "Save city", cityCreated: "City and source saved. Status: unverified.", cityError: "Could not save. Check the fields, your access and possible duplicates."
+    addCity: "Add a city", addCityHint: "A reachable source is required. New cities remain unverified until reviewed.", workspaceSelect: "Workspace", cityName: "Official city name", countryCode: "ISO-2 country code", region1: "Region / subdivision", region2: "Department / district", latitude: "Latitude (optional)", longitude: "Longitude (optional)", sourceTitle: "Source title", sourcePublisher: "Publisher / institution", sourceType: "Source type", sourceUrl: "Official or verifiable link", sourcePublishedAt: "Publication date", sourceReliability: "Estimated reliability", sourceNotes: "Provenance notes", submitCity: "Save city", cityCreated: "City and source saved. Status: unverified.", cityError: "Could not save. Check the fields, your access and possible duplicates.", verify: "Verify this city", verifyHint: "Verification is restricted to an owner or admin other than the record creator.", verifySuccess: "City officially verified. The decision has been audited.", verifyError: "Verification denied. Check your role and make sure you did not create this record.", verifiedAt: "Verified on"
   },
   wo: {
     home: "Dal", dashboard: "Tablo bord", eyebrow: "CSI / KƆGƆJI / INFRASTRUCTURE",
@@ -84,7 +84,7 @@ const copy = {
     footer: "SEEDE JËKK", created: "Produit bu CSI | CƆUSƆUM INC",
     mapTitle: "Xool réseau bi", mapHint: "Schéma rekk — duñu wone fu dëkk yi nekk ci dëgg.",
     allWorkspaces: "Sa espace yépp", type: "MELLO", city: "DËKK", country: "RÉEW",
-    addCity: "Bind dëkk bu bees", addCityHint: "War nga joxe benn source bu ñu man a seet. Dëkk bi dina des UNVERIFIED ba ñu ko seetlu.", workspaceSelect: "Espace", cityName: "Tur bu dëkk bi", countryCode: "Code réew ISO-2", region1: "Réjioŋ / wàll", region2: "Département / district", latitude: "Latitude (bu amee)", longitude: "Longitude (bu amee)", sourceTitle: "Tur source bi", sourcePublisher: "Kañ moo ko génne", sourceType: "Xeetu source", sourceUrl: "Lien bu wóor", sourcePublishedAt: "Bés biñ ko génne", sourceReliability: "Wóorug source", sourceNotes: "Xibaar ci source bi", submitCity: "Denc dëkk bi", cityCreated: "Dëkk bi ak source bi denc nañu leen. UNVERIFIED.", cityError: "Denc antuwul. Seetal champs yi, sa sañ-sañ ak dëkk bu bokk tur."
+    addCity: "Bind dëkk bu bees", addCityHint: "War nga joxe benn source bu ñu man a seet. Dëkk bi dina des UNVERIFIED ba ñu ko seetlu.", workspaceSelect: "Espace", cityName: "Tur bu dëkk bi", countryCode: "Code réew ISO-2", region1: "Réjioŋ / wàll", region2: "Département / district", latitude: "Latitude (bu amee)", longitude: "Longitude (bu amee)", sourceTitle: "Tur source bi", sourcePublisher: "Kañ moo ko génne", sourceType: "Xeetu source", sourceUrl: "Lien bu wóor", sourcePublishedAt: "Bés biñ ko génne", sourceReliability: "Wóorug source", sourceNotes: "Xibaar ci source bi", submitCity: "Denc dëkk bi", cityCreated: "Dëkk bi ak source bi denc nañu leen. UNVERIFIED.", cityError: "Denc antuwul. Seetal champs yi, sa sañ-sañ ak dëkk bu bokk tur.", verify: "Seetlu dëkk bi", verifyHint: "Owner walla admin bu dul ki bind dëkk bi rekk moo ko man a seetlu.", verifySuccess: "Seetlu dëkk bi jeex na. Denc nañu jëf ji ci audit.", verifyError: "Seetlu bi antuwul. Seetal sa rôle te bul doon ki bind dëkk bi.", verifiedAt: "Seetlu nañu ko ci"
   },
 } satisfies Record<Locale, Record<string, string>>;
 
@@ -117,7 +117,7 @@ function portTypeLabel(type: string) {
 export default async function NetworkPage({
   searchParams,
 }: {
-  searchParams: Promise<{ lang?: string; setup?: string; city?: string }>;
+  searchParams: Promise<{ lang?: string; setup?: string; city?: string; verify?: string }>;
 }) {
   const params = await searchParams;
   const locale: Locale = params.lang === "en" || params.lang === "wo" ? params.lang : "fr";
@@ -141,6 +141,7 @@ export default async function NetworkPage({
     .select("workspace_id, role").eq("user_id", authData.user.id).eq("status", "ACTIVE");
   const workspaceIds = [...new Set((memberships.data ?? []).map((item: { workspace_id: string }) => item.workspace_id))];
   const editableWorkspaceIds = new Set((memberships.data ?? []).filter((item: { workspace_id: string; role: string }) => ["OWNER", "ADMIN", "EDITOR"].includes(item.role)).map((item: { workspace_id: string }) => item.workspace_id));
+  const verifierWorkspaceIds = new Set((memberships.data ?? []).filter((item: { workspace_id: string; role: string }) => ["OWNER", "ADMIN"].includes(item.role)).map((item: { workspace_id: string }) => item.workspace_id));
 
   if (memberships.error) {
     return <main className="network-shell"><section className="network-empty-state"><p className="dashboard-kicker">{t.eyebrow}</p><h1>{t.loadError}</h1><p>{memberships.error.message}</p></section></main>;
@@ -158,7 +159,7 @@ export default async function NetworkPage({
   const [workspacesResult, portsResult, citiesResult, routesResult, eventsResult, sourcesResult, portCount, cityCount, routeCount, stopCount] = await Promise.all([
     supabase.from("port_workspaces").select("id, name, slug").in("id", workspaceIds).order("name"),
     supabase.from("ports").select("id, workspace_id, name, code, port_type, country_code, city_id, status").in("workspace_id", workspaceIds).order("name").limit(100),
-    supabase.from("cities").select("id, workspace_id, name, country_code, admin_area_1, source_id, verification_status").in("workspace_id", workspaceIds).order("name").limit(100),
+    supabase.from("cities").select("id, workspace_id, name, country_code, admin_area_1, source_id, verification_status, created_by, verified_at").in("workspace_id", workspaceIds).order("name").limit(100),
     supabase.from("land_routes").select("id, workspace_id, name, code, status, verification_status, origin_port_id, destination_port_id").in("workspace_id", workspaceIds).order("name").limit(100),
     supabase.from("land_route_events").select("id, route_id, stop_id, event_type, occurred_at, verification_status, evidence_reference").in("workspace_id", workspaceIds).order("occurred_at", { ascending: false }).limit(12),
     supabase.from("data_sources").select("id, workspace_id, title, publisher, source_url, reliability").in("workspace_id", workspaceIds).order("title").limit(200),
@@ -208,6 +209,8 @@ export default async function NetworkPage({
         {params.setup === "error" && <div className="network-alert"><strong>{locale === "en" ? "Workspace creation failed." : locale === "wo" ? "Sos espace bi antuwul." : "La création de l’espace a échoué."}</strong><span>{locale === "en" ? "Check your session and retry." : locale === "wo" ? "Seet sa connexion te nga jéemaat." : "Vérifiez votre session puis réessayez."}</span></div>}
         {params.city === "created" && <div className="network-alert"><strong>{t.cityCreated}</strong></div>}
         {params.city === "error" && <div className="network-alert"><strong>{t.cityError}</strong></div>}
+        {params.verify === "success" && <div className="network-alert"><strong>{t.verifySuccess}</strong></div>}
+        {params.verify === "error" && <div className="network-alert"><strong>{t.verifyError}</strong></div>}
         {displayError && <div className="network-alert"><strong>{t.loadError}</strong><span>{t.sourceHint}</span></div>}
 
         <section className="network-kpis" aria-label="Indicateurs du réseau">
@@ -264,7 +267,7 @@ export default async function NetworkPage({
             </div>
             <button className="network-button" type="submit">{t.submitCity}</button>
           </form>}
-          {cities.length ? <div className="network-city-grid">{cities.map((city) => <article className="network-city-card" key={city.id}><span>{city.country_code}</span><strong>{city.name}</strong><small>{city.admin_area_1 ?? "—"}</small><em>{verificationLabel(city.verification_status, t)}</em>{city.source_id && sourceById.get(city.source_id)?.source_url ? <a className="network-city-source" href={sourceById.get(city.source_id)?.source_url ?? "#"} target="_blank" rel="noreferrer">{sourceById.get(city.source_id)?.title} · {sourceById.get(city.source_id)?.publisher ?? "—"} · {sourceById.get(city.source_id)?.reliability}</a> : <small>{t.sourceMissing}</small>}</article>)}</div> : <div className="network-empty-inline"><strong>{t.noData}</strong><p>{t.noDataHint}</p></div>}
+          {cities.length ? <div className="network-city-grid">{cities.map((city) => <article className="network-city-card" key={city.id}><span>{city.country_code}</span><strong>{city.name}</strong><small>{city.admin_area_1 ?? "—"}</small><em>{verificationLabel(city.verification_status, t)}</em>{city.source_id && sourceById.get(city.source_id)?.source_url ? <a className="network-city-source" href={sourceById.get(city.source_id)?.source_url ?? "#"} target="_blank" rel="noreferrer">{sourceById.get(city.source_id)?.title} · {sourceById.get(city.source_id)?.publisher ?? "—"} · {sourceById.get(city.source_id)?.reliability}</a> : <small>{t.sourceMissing}</small>}{city.verification_status === "VERIFIED" && city.verified_at && <small>{t.verifiedAt} {new Date(city.verified_at).toLocaleDateString(locale)}</small>}{city.verification_status !== "VERIFIED" && verifierWorkspaceIds.has(city.workspace_id) && city.created_by !== authData.user.id && city.source_id && <form action={verifyCity} className="network-verify-form"><input type="hidden" name="city_id" value={city.id} /><input type="hidden" name="workspace_id" value={city.workspace_id} /><input type="hidden" name="locale" value={locale} /><button className="network-verify-button" type="submit">{t.verify}</button><small>{t.verifyHint}</small></form>}</article>)}</div> : <div className="network-empty-inline"><strong>{t.noData}</strong><p>{t.noDataHint}</p></div>}
         </section>
 
         <section className="network-panel">
