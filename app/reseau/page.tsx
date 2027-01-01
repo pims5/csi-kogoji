@@ -207,7 +207,8 @@ export default async function NetworkPage({
         {params.setup === "created" && <div className="network-alert"><strong>{locale === "en" ? "Pilot workspace created." : locale === "wo" ? "Espace pilote sos nañu ko." : "Espace pilote créé."}</strong><span>{locale === "en" ? "You are now registered as its owner." : locale === "wo" ? "Yaa nekk moom espace bi." : "Votre compte en est le propriétaire."}</span></div>}
         {params.setup === "error" && <div className="network-alert"><strong>{locale === "en" ? "Workspace creation failed." : locale === "wo" ? "Sos espace bi antuwul." : "La création de l’espace a échoué."}</strong><span>{locale === "en" ? "Check your session and retry." : locale === "wo" ? "Seet sa connexion te nga jéemaat." : "Vérifiez votre session puis réessayez."}</span></div>}
         {params.city === "created" && <div className="network-alert"><strong>{t.cityCreated}</strong></div>}
-        {params.city === "error" && <div className="network-alert"><strong>{t.cityError}</strong></div>}\n        {displayError && <div className="network-alert"><strong>{t.loadError}</strong><span>{t.sourceHint}</span></div>}
+        {params.city === "error" && <div className="network-alert"><strong>{t.cityError}</strong></div>}
+        {displayError && <div className="network-alert"><strong>{t.loadError}</strong><span>{t.sourceHint}</span></div>}
 
         <section className="network-kpis" aria-label="Indicateurs du réseau">
           {[
