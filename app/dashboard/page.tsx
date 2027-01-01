@@ -53,7 +53,7 @@ export default function DashboardPage() {
         <section className="portal-section" aria-labelledby="portal-title">
           <div className="portal-heading">
             <div><p className="dashboard-kicker">UN CLIC POUR COMMENCER</p><h2 id="portal-title">Explorer KƆGƆJI</h2></div>
-            <span>5 ESPACES D’ACCÈS</span>
+            <span>4 PORTES D’ENTRÉE</span>
           </div>
           <div className="portal-grid">
             {portals.map((portal) => (
