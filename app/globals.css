@@ -493,3 +493,7 @@ h1 em{font-style:normal;color:#c8d5cd}
 .network-back-link{display:inline-block;margin:18px 0 0;color:#aaa;font-size:10px}
 @media(max-width:850px){.network-create-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){.network-create-form{padding:14px}.network-create-grid{grid-template-columns:1fr}.network-create-wide{grid-column:auto}}
+
+
+.network-city-source{display:block;margin-top:3px;color:#d8a05b;font-size:9px;line-height:1.6;overflow-wrap:anywhere}
+.network-city-source:hover{text-decoration:underline}
