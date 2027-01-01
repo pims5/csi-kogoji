@@ -15,7 +15,7 @@ const portals = [
   { number: "01", title: "Réseau & itinéraires", description: "Villes, terminaux terrestres, corridors et parcours de bout en bout.", href: "/reseau", action: "Explorer le réseau", symbol: "↗", featured: true },
   { number: "02", title: "Indicateurs", description: "Une lecture synthétique des données opérationnelles vérifiées.", href: "#indicateurs", action: "Voir les indicateurs", symbol: "◫" },
   { number: "03", title: "Activité", description: "Suivi des tendances, délais et événements dès connexion des données.", href: "#activite", action: "Voir l'activité", symbol: "⌁" },
-  { number: "04", title: "Sources & conformité", description: "Provenance des données, documents et contrôles réglementaires.", href: "#sources", action: "Vérifier les sources", symbol: "✓" },
+  { number: "04", title: "Opérations & conformité", description: "Douane, transit, comptabilité, droit et fluidité logistique.", href: "/modules", action: "Explorer les modules", symbol: "⌘" },
 ];
 
 export default function DashboardPage() {
@@ -28,6 +28,8 @@ export default function DashboardPage() {
         <nav aria-label="Navigation principale" className="dashboard-nav">
           <Link href="/">Accueil</Link>
           <Link href="/reseau">Réseau</Link>
+          <Link href="/modules">Modules</Link>
+          <Link href="/connexion">Connexion</Link>
           <a href="#indicateurs">Indicateurs</a>
           <a href="#sources">Conformité</a>
         </nav>
@@ -51,7 +53,7 @@ export default function DashboardPage() {
         <section className="portal-section" aria-labelledby="portal-title">
           <div className="portal-heading">
             <div><p className="dashboard-kicker">UN CLIC POUR COMMENCER</p><h2 id="portal-title">Explorer KƆGƆJI</h2></div>
-            <span>4 ESPACES D’ACCÈS</span>
+            <span>5 ESPACES D’ACCÈS</span>
           </div>
           <div className="portal-grid">
             {portals.map((portal) => (
