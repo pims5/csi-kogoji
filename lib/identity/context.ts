@@ -1,7 +1,20 @@
 import 'server-only';
 
 import { createClient } from '../supabase/server';
-import { getPermissionCodes, type IdentityContext } from './permissions.mjs';
+import { getPermissionCodes } from './permissions.mjs';
+
+type IdentityContext = {
+  user: { id: string; email: string | null };
+  locale: 'fr' | 'en' | 'wo';
+  timezone: string;
+  organizations: Array<{
+    organizationId: string;
+    organizationName: string;
+    organizationSlug: string;
+    roles: string[];
+    permissions: string[];
+  }>;
+};
 
 /**
  * Resolves the signed-in user, active organization memberships, assigned roles,
