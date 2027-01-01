@@ -203,7 +203,7 @@ export default async function NetworkPage({
           {ports.length ? <div className="network-table-wrap"><table className="network-table"><thead><tr><th>{t.type}</th><th>{t.city}</th><th>{t.country}</th><th>{t.verification}</th></tr></thead><tbody>
             {ports.map((port) => {
               const city = port.city_id ? cityById.get(port.city_id) : undefined;
-              return <tr key={port.id}><td><strong>{port.name}</strong><small>{port.code} · {portTypeLabel(port.port_type)}</small></td><td>{city?.name ?? "—"}<small>{city?.admin_area_1 ?? ""}</small></td><td>{port.country_code}</td><td><span className="network-status">{city ? t.verified : t.unverified}</span></td></tr>;
+              return <tr key={port.id}><td><strong>{port.name}</strong><small>{port.code} · {portTypeLabel(port.port_type)}</small></td><td>{city?.name ?? "—"}<small>{city?.admin_area_1 ?? ""}</small></td><td>{port.country_code}</td><td><span className="network-status">{verificationLabel(city?.verification_status ?? "UNVERIFIED", t)}</span></td></tr>;
             })}
           </tbody></table></div> : <div className="network-empty-inline"><strong>{t.noData}</strong><p>{t.noDataHint}</p></div>}
         </section>
@@ -223,7 +223,7 @@ export default async function NetworkPage({
               <div className="network-route-meta"><span>{route.code}</span><em>{verificationLabel(route.verification_status, t)}</em></div>
               <h3>{route.name}</h3>
               <div className="network-route-endpoints"><div><small>{t.origin}</small><strong>{origin?.name ?? "—"}</strong></div><span>→</span><div><small>{t.destination}</small><strong>{destination?.name ?? "—"}</strong></div></div>
-              <div className="network-route-stops"><span>{t.stages} · {routeStops.length}</span>{routeStops.map((stop) => <i key={stop.id} title={stop.label}>{stop.sequence_no}</i>)}</div>
+              <div className="network-route-stops"><span>{t.stages} · {routeStops.length}</span>{routeStops.map((stop) => <span key={stop.id} title={stop.label}>{stop.sequence_no}. {stop.label}</span>)}</div>
             </article>;
           })}</div> : <div className="network-empty-inline"><strong>{t.noData}</strong><p>{t.noDataHint}</p></div>}
         </section>
