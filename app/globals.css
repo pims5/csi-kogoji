@@ -547,3 +547,81 @@ h1 em{font-style:normal;color:var(--kogoji-primary-light)}
  .portal-action{padding-top:13px}
 }
 @media(prefers-reduced-motion:reduce){.portal-card{transition:none}}
+
+
+/* KƆGƆJI — DESIGN DIRECTION 2027 / TERRE, RÉSEAU, PRÉCISION */
+:root{
+  --kogoji-background:#080808;
+  --kogoji-surface:#121212;
+  --kogoji-surface-light:#1b1b1b;
+  --kogoji-primary:#ff7900;
+  --kogoji-gold:#ffb52e;
+}
+.hero{background:radial-gradient(ellipse at 77% 42%,rgba(255,121,0,.13),transparent 36%),#080808}
+.hero-copy{max-width:760px}
+.hero-copy h1{font-size:clamp(48px,6vw,88px);line-height:.99;letter-spacing:-.075em}
+.hero-copy h1 em{color:#ff7900}
+.primary-button{border-radius:3px;min-height:54px;padding-inline:24px;box-shadow:0 12px 34px rgba(255,121,0,.17)}
+.primary-button:hover{box-shadow:0 18px 45px rgba(255,121,0,.28)}
+.eyebrow{color:#e8e8e8}
+.overline{color:#ffb52e}
+.visual-stage{background:radial-gradient(ellipse at 50% 50%,rgba(255,121,0,.08),transparent 55%)}
+.ship-illustration,.sun-disc,.distant-shore,.sea,.horizon-glow{display:none}
+.land-terminal-visual{position:absolute;inset:8% 5% 9%;overflow:hidden;isolation:isolate}
+.terminal-grid{position:absolute;inset:4%;opacity:.26;background-image:linear-gradient(rgba(255,255,255,.12) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.12) 1px,transparent 1px);background-size:36px 36px;mask-image:radial-gradient(ellipse,#000 15%,transparent 76%)}
+.terminal-orbit{position:absolute;left:50%;top:49%;width:76%;aspect-ratio:1;border:1px solid rgba(255,181,46,.2);border-radius:50%;transform:translate(-50%,-50%) rotate(-22deg) scaleY(.53)}
+.terminal-orbit-two{width:58%;transform:translate(-50%,-50%) rotate(35deg) scaleY(.53);border-color:rgba(255,121,0,.24)}
+.terminal-hub{position:absolute;left:50%;top:49%;transform:translate(-50%,-50%);width:clamp(150px,19vw,235px);aspect-ratio:1;border:1px solid rgba(255,121,0,.62);border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;background:radial-gradient(circle,rgba(255,121,0,.17),rgba(9,9,9,.94) 68%);box-shadow:0 0 70px rgba(255,121,0,.12),inset 0 0 35px rgba(255,121,0,.08)}
+.terminal-hub span{font-size:9px;letter-spacing:.3em;color:#ffb52e}
+.terminal-hub b{font:800 clamp(18px,2.2vw,28px) Manrope,Arial,sans-serif;letter-spacing:.12em;color:#ff7900}
+.terminal-hub small{font-size:7px;letter-spacing:.14em;color:#a8a8a8}
+.terminal-route{position:absolute;left:13%;right:13%;top:49%;height:1px;background:linear-gradient(90deg,transparent,#ff7900,#ffb52e,transparent);transform:rotate(-24deg);opacity:.8}
+.terminal-route-b{transform:rotate(29deg);left:18%;right:18%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.65),#ff7900,transparent)}
+.terminal-route i{position:absolute;top:-4px;width:9px;height:9px;border-radius:50%;background:#ff7900;box-shadow:0 0 15px rgba(255,121,0,.8)}
+.terminal-route i:nth-child(1){left:18%}.terminal-route i:nth-child(2){left:50%;background:#ffb52e}.terminal-route i:nth-child(3){right:17%}
+.terminal-route-b i:nth-child(1){left:27%}.terminal-route-b i:nth-child(2){right:22%}
+.terminal-node{position:absolute;display:flex;flex-direction:column;gap:5px;padding:11px 13px;min-width:94px;border:1px solid rgba(255,255,255,.15);background:rgba(7,7,7,.84);backdrop-filter:blur(8px)}
+.terminal-node i{width:6px;height:6px;border-radius:50%;background:#ff7900;box-shadow:0 0 12px #ff7900}
+.terminal-node span{font-size:7px;letter-spacing:.17em;color:#a7a7a7}
+.terminal-node b{font:700 17px Manrope,Arial,sans-serif;color:#ffb52e}
+.terminal-node-one{left:4%;top:20%}.terminal-node-two{right:3%;top:25%}.terminal-node-three{left:17%;bottom:13%}
+.terminal-coordinate{position:absolute;right:2%;bottom:5%;font-size:8px;letter-spacing:.16em;color:#858585}
+.visual-caption{bottom:23px}
+.visual-vertical{color:#ffb52e}
+.services-section{background:#f4f2ed;color:#111}
+.section-heading h2{max-width:720px}
+.service-card{padding-top:32px}
+.service-card h3{font-size:clamp(20px,2vw,26px)}
+.service-card:hover{background:rgba(255,121,0,.045)}
+.principle-section{background:radial-gradient(ellipse at 50% 45%,rgba(255,121,0,.16),#101010 65%)}
+.footer{border-top:1px solid rgba(255,121,0,.22)}
+.dashboard-topbar,.network-topbar{background:rgba(0,0,0,.94);border-bottom-color:rgba(255,121,0,.22)}
+.dashboard-content,.network-content{max-width:1520px}
+.dashboard-heading h1,.network-heading h1{letter-spacing:-.075em}
+.portal-section{border-radius:4px;background:linear-gradient(120deg,rgba(255,121,0,.09),rgba(255,255,255,.012) 55%);border-color:rgba(255,121,0,.35);padding:clamp(18px,2.5vw,30px)}
+.portal-card{border-radius:4px;background:#111;border:1px solid rgba(255,255,255,.13);min-height:215px;transition:transform .25s ease,border-color .25s ease,background .25s ease}
+.portal-card:hover{transform:translateY(-4px);border-color:#ff7900;background:#17110b}
+.portal-featured{background:linear-gradient(145deg,rgba(255,121,0,.18),#111 62%);border-color:rgba(255,121,0,.58)}
+.metric-card,.activity-panel,.network-panel,.network-kpi{border-radius:5px;box-shadow:none}
+.metric-card{background:#111;border-color:rgba(255,255,255,.11)}
+.dashboard-date,.network-scope{border-radius:4px;border-left:3px solid #ff7900}
+.dashboard-alert{border-radius:4px}
+.source-list>div{min-height:62px}
+@media(max-width:900px){
+ .hero-copy h1{font-size:clamp(44px,9vw,68px)}
+ .land-terminal-visual{inset:3% 0 6%}
+ .terminal-hub{width:clamp(145px,34vw,205px)}
+}
+@media(max-width:600px){
+ .hero-copy{padding-top:55px}
+ .hero-copy h1{font-size:clamp(42px,12vw,58px)}
+ .visual-stage{min-height:340px}
+ .land-terminal-visual{inset:0 0 5%}
+ .terminal-node{min-width:76px;padding:8px}
+ .terminal-node span{font-size:6px}
+ .terminal-node b{font-size:14px}
+ .terminal-node-one{left:1%;top:18%}.terminal-node-two{right:0;top:20%}.terminal-node-three{left:7%;bottom:10%}
+ .terminal-coordinate{font-size:6px;right:0}
+ .portal-section{padding:15px}
+ .portal-card{min-height:185px}
+}
