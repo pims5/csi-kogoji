@@ -13,8 +13,9 @@ permissions:
   contents: read
 
 jobs:
-  node-tests:
+  quality:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -22,5 +23,12 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 22
+          cache: npm
+      - name: Install dependencies
+        run: npm install --no-audit --no-fund
       - name: Run automated tests
-        run: node --test tests/*.test.mjs
+        run: npm test
+      - name: Check TypeScript
+        run: npm run typecheck
+      - name: Build Next.js application
+        run: npm run build
