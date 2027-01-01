@@ -503,3 +503,14 @@ h1 em{font-style:normal;color:var(--kogoji-primary-light)}
 .network-verify-form small{color:#858585;font-size:9px;line-height:1.5}
 .network-verify-button{padding:9px 13px;border:1px solid rgba(255,121,0,.48);border-radius:7px;background:rgba(255,121,0,.1);color:#ffc17e;font:inherit;font-size:10px;cursor:pointer;transition:background .2s ease,border-color .2s ease}
 .network-verify-button:hover{background:rgba(255,121,0,.18);border-color:#ff7900}
+
+/* CSI | CƆUSƆUM INC — brand-first header hierarchy */
+.brand-name,.dashboard-brand>span{color:var(--kogoji-primary)}
+.brand-divider,.dashboard-brand i{background:var(--kogoji-gold)}
+.brand-owner,.dashboard-brand small{color:var(--kogoji-white)}
+.locale.active{color:var(--kogoji-primary)}
+.network-languages a[aria-current=page]{
+  border-color:rgba(255,121,0,.55);
+  color:var(--kogoji-primary);
+  background:rgba(255,121,0,.09)
+}
